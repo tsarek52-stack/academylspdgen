@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSPD — Генератор заявки в академию</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#0d1016;color:#e7e9f0;line-height:1.45}
+  header{display:flex;align-items:center;gap:12px;padding:18px 24px;background:linear-gradient(90deg,#0b1a33,#132f5c);border-bottom:1px solid #1e2b45}
+  header img{height:36px;width:auto;display:block}
+  header h1{margin:0;font-size:18px;letter-spacing:.4px;line-height:1.2}
+  .layout{padding:18px 24px 60px}
+  fieldset{border:1px solid #22304a;border-radius:10px;margin:0 0 16px;padding:14px 16px 16px;background:#131a26}
+  legend{padding:0 8px;font-weight:700;color:#7fc4ff;font-size:14px;letter-spacing:.4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+  .field{margin:8px 0}
+  .lbl{display:block;font-size:12.5px;color:#9fb0cc;margin-bottom:5px}
+  input[type=text],input[type=date],textarea,select{
+    width:100%;padding:8px 10px;background:#0c1220;border:1px solid #26344f;border-radius:7px;
+    color:#e7e9f0;font-size:13.5px;font-family:inherit;outline:none}
+  input[type=text]:focus,textarea:focus,select:focus{border-color:#4a8ff0;box-shadow:0 0 0 2px rgba(74,143,240,.18)}
+  textarea{resize:vertical;min-height:90px}
+  .opts{display:flex;flex-wrap:wrap;gap:6px 16px;padding:6px 0}
+  .opts label{display:flex;align-items:center;gap:6px;font-size:13px;color:#cdd8ea;cursor:pointer}
+  .opts input{accent-color:#2f8fff;width:15px;height:15px}
+  .out{margin-top:24px}
+  .out textarea{height:65vh;font-family:Consolas,"Courier New",monospace;font-size:12px;line-height:1.4;white-space:pre}
+  .bar{display:flex;gap:8px;margin-bottom:10px}
+  button{flex:1;padding:11px 14px;border:0;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;
+    background:#2f8fff;color:#fff;transition:.15s}
+  button:hover{background:#1c7ae8}
+  button.ghost{background:#22304a;color:#cdd8ea}
+  button.ghost:hover{background:#2c3f60}
+  .hint{font-size:12px;color:#7d8ca8;margin-top:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://i.imgur.com/tJxXQFt.png" alt="LSPD">
+  <h1>LOS SANTOS POLICE DEPARTMENT - ГЕНЕРАТОР ЗАЯВКИ В АКАДЕМИЮ</h1>
+</header>
+
+<div class="layout">
+
+<!-- ==================== ФОРМА ==================== -->
+<div>
+
+<fieldset>
+<legend>1. ПЕРСОНАЛЬНАЯ ИНФОРМАЦИЯ</legend>
+<div class="grid">
+  <div class="field"><span class="lbl">1.1 Фамилия</span><input type="text" id="fam"></div>
+  <div class="field"><span class="lbl">1.2 Имя</span><input type="text" id="nm"></div>
+  <div class="field"><span class="lbl">1.3 Отчество / второе имя</span><input type="text" id="patr"></div>
+  <div class="field"><span class="lbl">1.4 Номер телефона</span><input type="text" id="phone"></div>
+  <div class="field"><span class="lbl">1.5 Дата рождения (дд.мм.гггг)</span><input type="text" id="dob" placeholder="дд.мм.гггг"></div>
+</div>
+
+<div class="field">
+  <span class="lbl">1.6 Пол</span>
+  <div class="opts">
+    <label><input type="radio" name="g16" value="m"> Мужской</label>
+    <label><input type="radio" name="g16" value="f"> Женский</label>
+    <label><input type="radio" name="g16" value="o"> Другой</label>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="field"><span class="lbl">1.7 Адрес</span><input type="text" id="addr"></div>
+  <div class="field"><span class="lbl">1.8 Город</span><input type="text" id="city"></div>
+  <div class="field"><span class="lbl">1.9 Штат</span><input type="text" id="state"></div>
+</div>
+
+<div class="field">
+  <span class="lbl">1.10 Гражданство / резидентство</span>
+  <div class="opts">
+    <label><input type="radio" name="g110" value="cit"> Я гражданин США</label>
+    <label><input type="radio" name="g110" value="res"> Я постоянный резидент (иностранец) и подал(-а) заявление на гражданство США</label>
+    <label><input type="radio" name="g110" value="none"> Ничего из перечисленного</label>
+  </div>
+</div>
+
+<div class="field">
+  <span class="lbl">1.11 Этническая группа / раса</span>
+  <div class="opts">
+    <label><input type="radio" name="g111" value="black"> Чернокожий</label>
+    <label><input type="radio" name="g111" value="latino"> Латиноамериканец</label>
+    <label><input type="radio" name="g111" value="asian"> Азиат / Тихоокеанский островитянин</label>
+    <label><input type="radio" name="g111" value="white"> Европеоид</label>
+    <label><input type="radio" name="g111" value="native"> Индеец</label>
+    <label><input type="radio" name="g111" value="filipino"> Филиппинец</label>
+    <label><input type="radio" name="g111" value="mideast"> Выходец с Ближнего Востока</label>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="field"><span class="lbl">1.12 Рост (фут/дюйм)</span><input type="text" id="height" placeholder="напр. 5'11"></div>
+  <div class="field"><span class="lbl">1.13 Вес (фунты)</span><input type="text" id="weight" placeholder="напр. 175"></div>
+  <div class="field"><span class="lbl">1.14 Ссылка на фото (паспорт)</span><input type="text" id="photo14" placeholder="https://..."></div>
+  <div class="field"><span class="lbl">1.15 Nick Name (отпечатки)</span><input type="text" id="printsNick"></div>
+  <div class="field"><span class="lbl">1.15 Дата сдачи отпечатков</span><input type="text" id="printsDate" placeholder="дд.мм.гггг"></div>
+  <div class="field"><span class="lbl">1.15.1 Nick Name (тест на наркотики)</span><input type="text" id="drugNick"></div>
+  <div class="field"><span class="lbl">1.15.1 Дата теста на наркотики</span><input type="text" id="drugDate" placeholder="дд.мм.гггг"></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. ОБРАЗОВАНИЕ</legend>
+
+<div class="field">
+  <span class="lbl">2.1 Наивысший уровень образования</span>
+  <div class="opts">
+    <label><input type="radio" name="g21" value="inc"> Неоконченное высшее</label>
+    <label><input type="radio" name="g21" value="assoc"> Степень ассоциата</label>
+    <label><input type="radio" name="g21" value="bach"> Степень бакалавра</label>
+    <label><input type="radio" name="g21" value="master"> Магистратура / аспирантура</label>
+    <label><input type="radio" name="g21" value="hs"> Среднее образование и/или GED</label>
+    <label><input type="radio" name="g21" value="none"> Ни одно из утверждений об образовании ко мне не относится</label>
+  </div>
+</div>
+
+<div class="field">
+  <span class="lbl">2.2.1 Основная специальность</span>
+  <div class="opts">
+    <label><input type="radio" name="g221" value="crim"> Уголовное правосудие</label>
+    <label><input type="radio" name="g221" value="biz"> Бизнес / Экономика</label>
+    <label><input type="radio" name="g221" value="gen"> Общее образование / Не определился</label>
+    <label><input type="radio" name="g221" value="eng"> Инженерия / Информатика</label>
+    <label><input type="radio" name="g221" value="comm"> Коммуникации</label>
+    <label><input type="radio" name="g221" value="psy"> Психология / Социология</label>
+    <label><input type="radio" name="g221" value="hum"> Гуманитарные науки</label>
+    <label><input type="radio" name="g221" value="ped"> Педагогика</label>
+    <label><input type="radio" name="g221" value="sci"> Естественные науки</label>
+    <label><input type="radio" name="g221" value="other"> Другое</label>
+  </div>
+</div>
+
+<div class="field"><span class="lbl">2.2.2 Если «Другое» — укажите специальность</span><input type="text" id="majorOther" placeholder="Н/Д"></div>
+
+<div class="field">
+  <span class="lbl">2.3 Род войск (если служили)</span>
+  <div class="opts">
+    <label><input type="radio" name="g23" value="army"> Армия</label>
+    <label><input type="radio" name="g23" value="navy"> Военно-морской флот</label>
+    <label><input type="radio" name="g23" value="af"> Военно-воздушные силы</label>
+    <label><input type="radio" name="g23" value="marines"> Морская пехота</label>
+    <label><input type="radio" name="g23" value="cg"> Береговая охрана</label>
+  </div>
+</div>
+
+<div class="field">
+  <span class="lbl">2.4 Свободно ли владеете английским?</span>
+  <div class="opts">
+    <label><input type="radio" name="g24" value="y"> Да</label>
+    <label><input type="radio" name="g24" value="n"> Нет</label>
+  </div>
+</div>
+
+<div class="field">
+  <span class="lbl">2.5.1 Другие языки (можно несколько)</span>
+  <div class="opts">
+    <label><input type="checkbox" name="g251" value="es"> Испанский</label>
+    <label><input type="checkbox" name="g251" value="hi"> Хинди</label>
+    <label><input type="checkbox" name="g251" value="ar"> Арабский</label>
+    <label><input type="checkbox" name="g251" value="pt"> Португальский</label>
+    <label><input type="checkbox" name="g251" value="bn"> Бенгальский</label>
+    <label><input type="checkbox" name="g251" value="ru"> Русский</label>
+    <label><input type="checkbox" name="g251" value="zh"> Китайский</label>
+    <label><input type="checkbox" name="g251" value="tl"> Тагальский</label>
+    <label><input type="checkbox" name="g251" value="ja"> Японский</label>
+    <label><input type="checkbox" name="g251" value="nl"> Голландский</label>
+    <label><input type="checkbox" name="g251" value="pa"> Панджаби/Лахнда</label>
+    <label><input type="checkbox" name="g251" value="sr"> Сербский</label>
+    <label><input type="checkbox" name="g251" value="vi"> Вьетнамский</label>
+    <label><input type="checkbox" name="g251" value="hy"> Армянский</label>
+    <label><input type="checkbox" name="g251" value="ko"> Корейский</label>
+    <label><input type="checkbox" name="g251" value="fa"> Персидский</label>
+    <label><input type="checkbox" name="g251" value="other"> Другой</label>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="field"><span class="lbl">2.5.2 Язык 1</span><input type="text" id="lang1"></div>
+  <div class="field"><span class="lbl">2.5.2 Язык 2</span><input type="text" id="lang2"></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. ОПЫТ РАБОТЫ И ТРУДОУСТРОЙСТВО</legend>
+<div class="grid">
+  <div class="field"><span class="lbl">3.1 Предыдущее место работы</span><input type="text" id="job1"></div>
+  <div class="field"><span class="lbl">3.1.1 Название компании</span><input type="text" id="job11"></div>
+  <div class="field"><span class="lbl">3.1.2 Характер работы</span><input type="text" id="job12"></div>
+  <div class="field"><span class="lbl">3.1.3 Причина увольнения</span><input type="text" id="job13"></div>
+  <div class="field"><span class="lbl">3.1.4 Работодатель</span><input type="text" id="job14"></div>
+  <div class="field"><span class="lbl">3.1.5 Звание</span><input type="text" id="job15"></div>
+  <div class="field"><span class="lbl">3.1.6 Должность</span><input type="text" id="job16"></div>
+  <div class="field"><span class="lbl">3.1.7 Срок работы</span><input type="text" id="job17"></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>4. МЕДИЦИНСКАЯ ИСТОРИЯ</legend>
+<div class="field">
+  <span class="lbl">4.1.1 Диагностированное заболевание?</span>
+  <div class="opts">
+    <label><input type="radio" name="g411" value="y"> Да</label>
+    <label><input type="radio" name="g411" value="n"> Нет</label>
+  </div>
+</div>
+<div class="field"><span class="lbl">4.1.2 Описание заболевания</span><input type="text" id="diseaseDesc"></div>
+</fieldset>
+
+<fieldset>
+<legend>5. ЛИЦЕНЗИИ И РАЗРЕШЕНИЯ</legend>
+
+<div class="field">
+  <span class="lbl">5.1.1 Действующие водительские права Сан-Андреас?</span>
+  <div class="opts">
+    <label><input type="radio" name="g511" value="y"> Да</label>
+    <label><input type="radio" name="g511" value="n"> Нет</label>
+  </div>
+</div>
+<div class="field">
+  <span class="lbl">5.1.2 Приостанавливалось ли действие прав?</span>
+  <div class="opts">
+    <label><input type="radio" name="g512" value="y"> Да</label>
+    <label><input type="radio" name="g512" value="n"> Нет</label>
+  </div>
+</div>
+<div class="field">
+  <span class="lbl">5.1.3 Лишались ли вы водительских прав?</span>
+  <div class="opts">
+    <label><input type="radio" name="g513" value="y"> Да</label>
+    <label><input type="radio" name="g513" value="n"> Нет</label>
+  </div>
+</div>
+
+<div class="field">
+  <span class="lbl">5.2.1 Лицензия на управление воздушными судами?</span>
+  <div class="opts">
+    <label><input type="radio" name="g521" value="y"> Да</label>
+    <label><input type="radio" name="g521" value="n"> Нет</label>
+  </div>
+</div>
+<div class="field">
+  <span class="lbl">5.2.2 Лишались ли лицензии на воздушные суда?</span>
+  <div class="opts">
+    <label><input type="radio" name="g522" value="y"> Да</label>
+    <label><input type="radio" name="g522" value="n"> Нет</label>
+  </div>
+</div>
+
+<div class="field">
+  <span class="lbl">5.3.1 Лицензия на огнестрельное оружие?</span>
+  <div class="opts">
+    <label><input type="radio" name="g531" value="y"> Да</label>
+    <label><input type="radio" name="g531" value="n"> Нет</label>
+  </div>
+</div>
+<div class="field">
+  <span class="lbl">5.3.2 Действующие оружейные лицензии (можно несколько)</span>
+  <div class="opts">
+    <label><input type="checkbox" name="g532" value="pf"> Лицензия на личное огнестрельное оружие (PF)</label>
+    <label><input type="checkbox" name="g532" value="ccw"> Лицензия на скрытое ношение (CCW)</label>
+    <label><input type="checkbox" name="g532" value="guard"> Лицензия охранника (GuardCard)</label>
+  </div>
+</div>
+<div class="field">
+  <span class="lbl">5.3.3 Приостанавливалась/аннулировалась ли оружейная лицензия?</span>
+  <div class="opts">
+    <label><input type="radio" name="g533" value="y"> Да</label>
+    <label><input type="radio" name="g533" value="n"> Нет</label>
+  </div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>6. ПРОВЕРКА БИОГРАФИИ</legend>
+<div class="field">
+  <span class="lbl">6.1 Выберите подходящий вариант</span>
+  <div class="opts">
+    <label><input type="radio" name="g61" value="none"> У меня нет судимостей.</label>
+    <label><input type="radio" name="g61" value="fine"> Штрафы / предупреждения, оплаченные или подтверждённые судом.</label>
+    <label><input type="radio" name="g61" value="mis"> Арест по проступкам (Misdemeanour).</label>
+    <label><input type="radio" name="g61" value="fel"> Арест по тяжким преступлениям (Felony).</label>
+  </div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>7. ПОЧЕМУ Я ХОЧУ СТАТЬ ОФИЦЕРОМ LSPD</legend>
+<div class="field"><span class="lbl">7.1 Мотивация (1–3 предложения)</span><textarea id="reason71"></textarea></div>
+</fieldset>
+
+<fieldset>
+<legend>8. РАЗРЕШЕНИЕ И ОТКАЗ ОТ ПРЕТЕНЗИЙ</legend>
+<div class="grid">
+  <div class="field"><span class="lbl">8.1 Ссылка на подпись (IMG)</span><input type="text" id="sigImg" placeholder="https://..."></div>
+  <div class="field"><span class="lbl">8.2 Полное имя (печатными буквами)</span><input type="text" id="sigName"></div>
+  <div class="field"><span class="lbl">8.3 Дата (дд.мм.гггг)</span><input type="text" id="date83" placeholder="дд.мм.гггг"></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>9. (( OUT OF CHARACTER ))</legend>
+<div class="grid">
+  <div class="field"><span class="lbl">9.1 Имя</span><input type="text" id="oocName"></div>
+  <div class="field"><span class="lbl">9.1.2 Discord</span><input type="text" id="discord"></div>
+  <div class="field"><span class="lbl">9.3 Возраст</span><input type="text" id="oocAge"></div>
+  <div class="field"><span class="lbl">9.4 Время игры на Gambit</span><input type="text" id="gambitTime"></div>
+  <div class="field"><span class="lbl">9.5 Время игры в SAMP</span><input type="text" id="sampTime"></div>
+  <div class="field"><span class="lbl">9.6 Все персонажи</span><input type="text" id="chars"></div>
+  <div class="field"><span class="lbl">9.7 Фракции (последний ранг / причина ухода)</span><input type="text" id="factions" placeholder="Н/Д"></div>
+  <div class="field"><span class="lbl">9.8 Дата увольнения из LSPD</span><input type="text" id="lspdLeft"></div>
+  <div class="field"><span class="lbl">9.9 Ссылка на запрос восстановления</span><input type="text" id="lspdReinst"></div>
+  <div class="field"><span class="lbl">9.10 Ранее проходили набор в LSPD?</span><input type="text" id="prevProc"></div>
+  <div class="field"><span class="lbl">9.11.2 Фракции (если двойное членство)</span><input type="text" id="dblFactions"></div>
+  <div class="field"><span class="lbl">9.11.3 Скриншот одобрения двойной фракции</span><input type="text" id="dblProof" placeholder="https://..."></div>
+  <div class="field"><span class="lbl">9.12 Имя на форуме Gambit</span><input type="text" id="forumName"></div>
+  <div class="field"><span class="lbl">9.13 Ссылка на профиль форума</span><input type="text" id="forumLink" placeholder="https://..."></div>
+  <div class="field"><span class="lbl">9.14 Скриншот 2FA</span><input type="text" id="twofa" placeholder="https://..."></div>
+  <div class="field"><span class="lbl">9.15 Скриншот панели персонажей</span><input type="text" id="charsPanel" placeholder="https://..."></div>
+</div>
+
+<div class="field">
+  <span class="lbl">9.2 Пол (OOC)</span>
+  <div class="opts">
+    <label><input type="radio" name="g92" value="m"> Мужской</label>
+    <label><input type="radio" name="g92" value="f"> Женский</label>
+    <label><input type="radio" name="g92" value="o"> Другой</label>
+  </div>
+</div>
+
+<div class="field">
+  <span class="lbl">9.11.1 Состоите в официальной/неофициальной фракции с другого аккаунта?</span>
+  <div class="opts">
+    <label><input type="radio" name="g9111" value="y"> Да</label>
+    <label><input type="radio" name="g9111" value="n"> Нет</label>
+  </div>
+</div>
+
+<div class="field">
+  <span class="lbl">9.16 Рабочий микрофон?</span>
+  <div class="opts">
+    <label><input type="radio" name="g916" value="y"> Да</label>
+    <label><input type="radio" name="g916" value="n"> Нет</label>
+  </div>
+</div>
+
+<div class="field"><span class="lbl">9.17 Предыстория персонажа (макс. 600 слов)</span><textarea id="backstory" style="min-height:170px"></textarea></div>
+</fieldset>
+
+</div>
+
+<!-- ==================== ВЫВОД ==================== -->
+<div class="out">
+  <div class="bar">
+    <button id="btnGen">СГЕНЕРИРОВАТЬ BB-КОД</button>
+    <button id="btnCopy" class="ghost">СКОПИРОВАТЬ</button>
+    <button id="btnClear" class="ghost">ОЧИСТИТЬ</button>
+  </div>
+  <textarea id="out" spellcheck="false" placeholder="Здесь появится готовый BB-код..."></textarea>
+  <div class="hint">☐ — не отмечено, <span style="color:#1E90FF">🗹</span> — отмечено.</div>
+</div>
+
+</div>
+
+<script>
+/* ---------- утилиты ---------- */
+const $  = id => document.getElementById(id);
+const val = id => { const e = $(id); return e ? e.value.trim() : ''; };
+const or  = (s, d) => (s === '' ? d : s);
+
+const R = n => { const e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : null; };
+const M = n => new Set([...document.querySelectorAll('input[name="' + n + '"]:checked')].map(e => e.value));
+
+const cb = c => c ? '[COLOR=#1E90FF]🗹[/COLOR]' : '☐';
+
+/* ---------- генератор ---------- */
+function build() {
+  const P16   = R('g16');
+  const CIT   = R('g110');
+  const RACE  = R('g111');
+  const EDU   = R('g21');
+  const MAJ   = R('g221');
+  const ARMY  = R('g23');
+  const ENG   = R('g24');
+  const LANG  = M('g251');
+  const DIS   = R('g411');
+  const DL1   = R('g511'), DL2 = R('g512'), DL3 = R('g513');
+  const AV1   = R('g521'), AV2 = R('g522');
+  const FA1   = R('g531'), FA2 = M('g532'), FA3 = R('g533');
+  const CRIM  = R('g61');
+  const OOCS  = R('g92');
+  const DBL   = R('g9111');
+  const MIC   = R('g916');
+
+  const L = '[INDENT][SIZE=3][FONT=Arial][COLOR=black]';
+  const E = '[/COLOR][/FONT][/SIZE][/INDENT]';
+  const SP = '           ';
+
+  let o = '';
+
+  /* ===== ШАПКА ===== */
+  o += '[box=white]\n[INDENT][/INDENT]\n[CENTER][COLOR=black][IMG width="130px" height="130px"]https://i.imgur.com/tJxXQFt.png[/IMG]\n\n' +
+       '[FONT=Arial Black][SIZE=5][B]LOS SANTOS POLICE DEPARTMENT[/B][/SIZE][/FONT]\n\n' +
+       '[SIZE=4]PRELIMINARY BACKGROUND APPLICATION[/SIZE][/COLOR][/CENTER]\n\n' +
+       '[/box][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]1. ПЕРСОНАЛЬНАЯ ИНФОРМАЦИЯ[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 1 ===== */
+  o += '[INDENT][FONT=Arial][SIZE=3][COLOR=black][B]1.1[/B] Фамилия: ' + val('fam') + '[/COLOR][/SIZE][/FONT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.2[/B] Имя: ' + val('nm') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.3[/B] Отчество / второе имя: ' + val('patr') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.4[/B] Номер телефона: ' + val('phone') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.5[/B] Дата рождения: ' + or(val('dob'), 'дд.мм.гггг') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.6[/B] Пол: [/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(P16 === 'm') + ' Мужской' + E + '\n\n';
+  o += L + SP + cb(P16 === 'f') + ' Женский' + E + '\n\n';
+  o += L + SP + cb(P16 === 'o') + ' Другой' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.7[/B] Адрес: ' + val('addr') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.8[/B] Город: ' + val('city') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.9[/B] Штат: ' + val('state') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.10[/B] Гражданство / резидентство:[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(CIT === 'cit') + ' Я гражданин США' + E + '\n\n';
+  o += L + SP + cb(CIT === 'res') + ' Я постоянный резидент (иностранец) и подал(-а) заявление на гражданство США' + E + '\n\n';
+  o += L + SP + cb(CIT === 'none') + ' Ничего из перечисленного' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.11[/B] Этническая группа / раса (отметьте только один вариант)[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(RACE === 'black') + ' Чернокожий' + E + '\n\n';
+  o += L + SP + cb(RACE === 'latino') + ' Латиноамериканец' + E + '\n\n';
+  o += L + SP + cb(RACE === 'asian') + ' Азиат / Тихоокеанский островитянин' + E + '\n\n';
+  o += L + SP + cb(RACE === 'white') + ' Европеоид' + E + '\n\n';
+  o += L + SP + cb(RACE === 'native') + ' Индеец' + E + '\n\n';
+  o += L + SP + cb(RACE === 'filipino') + ' Филиппинец' + E + '\n\n';
+  o += L + SP + cb(RACE === 'mideast') + ' Выходец с Ближнего Востока' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.12[/B] Рост (фут/дюйм): ' + val('height') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.13[/B] Вес (фунты): ' + val('weight') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.14[/B] Предоставьте фотографию на паспорт. На фото должны быть видны лицо анфас и плечи. На фото не должно быть головных уборов, очков и любых предметов, закрывающих лицо. Прикрепите фото в правой верхней части этого раздела.[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  if (val('photo14')) o += '[INDENT][IMG]' + val('photo14') + '[/IMG][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.15[/B] Образец отпечатков пальцев: [COLOR=#C2A2DA]* ' + val('printsNick') + ' предоставляет отпечатки всех пальцев в Административном здании полиции ' + or(val('printsDate'), 'дд.мм.гггг') + '.[/COLOR][/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]1.15.1[/B] Тест на наркотики: [COLOR=#C2A2DA]* ' + val('drugNick') + ' прибывает в Административное здание LSPD ' + or(val('drugDate'), 'дд.мм.гггг') + ' для сдачи теста на наркотики.[/COLOR][/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]2. ОБРАЗОВАНИЕ[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 2 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black][B]2.1[/B] Какой у вас наивысший уровень образования? (отметьте только один вариант)[/COLOR][/FONT][/INDENT]\n\n';
+  o += L + SP + cb(EDU === 'inc') + ' Неоконченное высшее' + E + '\n\n';
+  o += L + SP + cb(EDU === 'assoc') + ' Степень ассоциата' + E + '\n\n';
+  o += L + SP + cb(EDU === 'bach') + ' Степень бакалавра' + E + '\n\n';
+  o += L + SP + cb(EDU === 'master') + ' Магистратура / аспирантура' + E + '\n\n';
+  o += L + SP + cb(EDU === 'hs') + ' Среднее образование и/или GED' + E + '\n\n';
+  o += L + SP + cb(EDU === 'none') + ' Ни одно из утверждений об образовании ко мне не относится' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]2.2.1[/B] Если вы учились в колледже, какая у вас была основная специальность?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(MAJ === 'crim')  + ' Уголовное правосудие' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'biz')   + ' Бизнес / Экономика' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'gen')   + ' Общее образование / Не определился' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'eng')   + ' Инженерия / Информатика' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'comm')  + ' Коммуникации' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'psy')   + ' Психология / Социология' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'hum')   + ' Гуманитарные науки' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'ped')   + ' Педагогика' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'sci')   + ' Естественные науки' + E + '\n\n';
+  o += L + SP + cb(MAJ === 'other') + ' Другое' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]2.2.2[/B] Если «Другое», укажите вашу специальность.[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + 'Предмет: ' + or(val('majorOther'), 'Н/Д') + E + '\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]2.3[/B] Если вы служили в армии, укажите род войск. (отметьте только один вариант)[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(ARMY === 'army')    + ' Армия' + E + '\n\n';
+  o += L + SP + cb(ARMY === 'navy')    + ' Военно-морской флот' + E + '\n\n';
+  o += L + SP + cb(ARMY === 'af')      + ' Военно-воздушные силы' + E + '\n\n';
+  o += L + SP + cb(ARMY === 'marines') + ' Морская пехота' + E + '\n\n';
+  o += L + SP + cb(ARMY === 'cg')      + ' Береговая охрана' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]2.4[/B] Можете ли вы эффективно и свободно общаться на английском языке?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(ENG === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(ENG === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]2.5.1[/B] Какими языками, помимо английского, вы свободно владеете?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  const langs = [
+    ['es','Испанский'],['hi','Хинди'],['ar','Арабский'],['pt','Португальский'],
+    ['bn','Бенгальский'],['ru','Русский'],['zh','Китайский'],['tl','Тагальский'],
+    ['ja','Японский'],['nl','Голландский'],['pa','Панджаби/Лахнда'],['sr','Сербский'],
+    ['vi','Вьетнамский'],['hy','Армянский'],['ko','Корейский'],['fa','Персидский'],
+    ['other','Другой']
+  ];
+  langs.forEach(([k, t]) => { o += L + SP + cb(LANG.has(k)) + ' ' + t + E + '\n\n'; });
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]2.5.2[/B] Если «Другой», какими языками, помимо английского, вы свободно владеете?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + 'Язык 1: ' + val('lang1') + E + '\n\n';
+  o += L + 'Язык 2: ' + val('lang2') + E + '\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]3. ОПЫТ РАБОТЫ И ТРУДОУСТРОЙСТВО[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 3 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black]Опыт работы и трудоустройство включает организации и учреждения, в которых вы работали на добровольной или оплачиваемой основе. Их необходимо указывать отдельно, при необходимости добавляя дополнительные поля;[/COLOR][/FONT][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]3.1[/B] Предыдущее место работы: ' + val('job1') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]3.1.1[/B] Название компании: ' + val('job11') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]3.1.2[/B] Характер работы: ' + val('job12') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]3.1.3[/B] Причина увольнения: ' + val('job13') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]3.1.4[/B] Работодатель (если применимо): ' + val('job14') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]3.1.5[/B] Звание (если применимо): ' + val('job15') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]3.1.6[/B] Должность (если применимо): ' + val('job16') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]3.1.7[/B] Срок работы: ' + val('job17') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]4. МЕДИЦИНСКАЯ ИСТОРИЯ[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 4 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black][B]4.1.1[/B] Есть ли у вас диагностированное физическое или психическое заболевание?[/COLOR][/FONT][/INDENT]\n\n';
+  o += L + SP + cb(DIS === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(DIS === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]4.1.2[/B] Если да: описание заболевания: ' + val('diseaseDesc') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]5. ЛИЦЕНЗИИ И РАЗРЕШЕНИЯ[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 5 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black][B]5.1.1[/B] Есть ли у вас действующие водительские права Сан-Андреас?[/COLOR][/FONT][/INDENT]\n\n';
+  o += L + SP + cb(DL1 === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(DL1 === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]5.1.2[/B] Приостанавливалось ли действие ваших водительских прав?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(DL2 === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(DL2 === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]5.1.3[/B] Лишались ли вы когда-либо водительских прав?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(DL3 === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(DL3 === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]5.2.1[/B] Есть ли у вас лицензия на управление воздушными судами?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(AV1 === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(AV1 === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]5.2.2[/B] Лишались ли вы когда-либо лицензии на управление воздушными судами?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(AV2 === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(AV2 === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]5.3.1[/B] Есть ли у вас лицензия на огнестрельное оружие?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(FA1 === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(FA1 === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]5.3.2[/B] Укажите все действующие оружейные лицензии, которые у вас есть.[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(FA2.has('pf'))    + ' Лицензия на личное огнестрельное оружие (PF)' + E + '\n\n';
+  o += L + SP + cb(FA2.has('ccw'))   + ' Лицензия на скрытое ношение (CCW)' + E + '\n\n';
+  o += L + SP + cb(FA2.has('guard')) + ' Лицензия охранника (GuardCard)' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]5.3.3[/B] Приостанавливалось или аннулировалось ли когда-либо действие вашей оружейной лицензии?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(FA3 === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(FA3 === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]6. ПРОВЕРКА БИОГРАФИИ[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 6 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black]Департамент полиции Лос-Сантоса проводит тщательную проверку на наличие судимостей у всех своих кандидатов. Кандидаты также обязаны сообщать Департаменту полиции Лос-Сантоса о любых судимостях или контактах с Департаментом. Невыполнение этого требования повлечёт немедленный отказ в рассмотрении заявления и возможные ограничения на подачу последующих заявлений.[/COLOR][/FONT][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]6.1[/B] Отметьте один из следующих вариантов, который лучше всего вам подходит, исходя из тяжести:[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(CRIM === 'none') + ' У меня нет судимостей.' + E + '\n\n';
+  o += L + SP + cb(CRIM === 'fine') + ' Я получал(-а) штрафы / предупреждения о нарушениях от правоохранительных органов Сан-Андреас, которые оплатил(-а) или которые были подтверждены в суде.' + E + '\n\n';
+  o += L + SP + cb(CRIM === 'mis')  + ' Я был(-а) арестован(-а) правоохранительными органами Сан-Андреас по обвинениям в проступках (Misdemeanour), по которым признал(-а) вину / не оспаривал(-а) обвинение или которые были подтверждены в суде.' + E + '\n\n';
+  o += L + SP + cb(CRIM === 'fel')  + ' Я был(-а) арестован(-а) правоохранительными органами Сан-Андреас по обвинениям в тяжких преступлениях (Felony), по которым признал(-а) вину / не оспаривал(-а) обвинение или которые были подтверждены в суде.' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]7. ПОЧЕМУ Я ХОЧУ СТАТЬ ОФИЦЕРОМ LSPD[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 7 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black][B]7.1[/B] Почему я хочу стать офицером LSPD? (кратко, 1–3 предложения): ' + val('reason71') + '[/COLOR][/FONT][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]8. РАЗРЕШЕНИЕ И ОТКАЗ ОТ ПРЕТЕНЗИЙ[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 8 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black]Подав заявление о приёме на работу в Город Лос-Сантос, я настоящим уполномочиваю на срок один год с даты подписания любого уполномоченного представителя Города, предъявившего это разрешение или его копию, получать любую информацию, касающуюся моей трудовой деятельности, кредитной истории, образования, места жительства, академической успеваемости, личных данных, результатов работы, проверок биографии, полиграфических исследований, любых внутренних расследований и дисциплинарных записей, включая любые файлы, признанные конфиденциальными и/или закрытыми. Я также разрешаю раскрытие любых записей уголовной юстиции об арестах, штрафах, задержаниях, испытательном сроке и условно-досрочном освобождении, а также полицейских отчётов. Настоящим я поручаю вам раскрывать эту информацию по требованию предъявителя. Я также разрешаю Городу делать фотокопии этих записей. Это разрешение подписывается при полном знании и понимании того, что информация предназначена для официального использования Городом Лос-Сантос. Настоящим я даю согласие на передачу Городом вышеописанной информации третьим лицам, включая, помимо прочего, соответствующие правоохранительные органы или власти, в ходе исполнения ими своих служебных обязанностей. Настоящим я признаю и соглашаюсь с тем, что отказываюсь от любого права или возможности читать или просматривать любую информацию, предоставленную в ответ на данную проверку. Я также отказываюсь от любого права или возможности читать или просматривать любой отчёт о проверке биографии, подготовленный Городом. Я также признаю и соглашаюсь с тем, что если я буду искать работу в другом правоохранительном органе (в пределах Города или за его пределами), материалы моей проверки биографии будут раскрыты этому органу исключительно для определения моей пригодности к службе в качестве офицера полиции. Я также признаю и соглашаюсь с тем, что если материалы моей проверки будут раскрыты потенциальному работодателю исключительно для такой ограниченной цели, они останутся конфиденциальными и не станут частью моего личного дела. Я также соглашаюсь, что в случае передачи этих материалов другому органу в соответствии с настоящим пунктом я отказываюсь от любого права на ознакомление с такими материалами (или любыми их резюме), находящимися у этого органа, независимо от того, как этот орган обращается с такими документами внутри себя. Настоящим я освобождаю вас, как моего работодателя, бывшего работодателя, потенциального работодателя или их представителя, а также любой полицейский орган, школу, колледж, университет или иное образовательное учреждение, кредитное бюро, кредитную организацию, агентство потребительской отчётности или торговое предприятие, включая любых их должностных лиц, сотрудников или связанный с ними персонал, как индивидуально, так и коллективно, от любой ответственности за ущерб любого рода, который может когда-либо возникнуть у меня, моих наследников или правопреемников вследствие выполнения настоящего разрешения и просьбы о раскрытии информации либо любой попытки его выполнить.[/COLOR][/FONT][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black]Я подтверждаю, что ответы, содержащиеся в данной Анкете кандидата, являются правдивыми и полными, насколько мне известно. Соглашаясь ниже, я настоящим разрешаю проверку всех утверждений, содержащихся в данной заявке на трудоустройство, в той мере, в какой это необходимо для принятия решения о приёме на работу. Я настоящим понимаю и признаю, что, если иное не определено применимым законодательством, любые трудовые отношения с данной организацией носят характер «at will» (по усмотрению сторон), что означает, что Сотрудник может уволиться в любое время, а Работодатель может исключить Сотрудника из процесса набора в любое время с указанием причины или без неё. Также понимается, что эти трудовые отношения «at will» не могут быть изменены никаким письменным документом или действиями, если только такое изменение не подтверждено в письменной форме уполномоченным руководителем данной организации. В случае трудоустройства я понимаю, что любая ложная или вводящая в заблуждение информация в моём заявлении может повлечь отказ и запрет на повторную подачу. Я также понимаю, что обязан(-а) соблюдать все правила и положения работодателя.[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]8.1[/B] Полное имя (подпись):[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][IMG width="260px"]' + val('sigImg') + '[/IMG][/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]8.2[/B] Полное имя (печатными буквами): ' + val('sigName') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]8.3[/B] Дата: ' + or(val('date83'), 'дд.мм.гггг') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]9. (( OUT OF CHARACTER ))[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 9 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black][B]9.1[/B] Имя: ' + val('oocName') + '[/COLOR][/FONT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.1.2[/B] Discord: ' + val('discord') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.2[/B] Пол:[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(OOCS === 'm') + ' Мужской' + E + '\n\n';
+  o += L + SP + cb(OOCS === 'f') + ' Женский' + E + '\n\n';
+  o += L + SP + cb(OOCS === 'o') + ' Другой' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.3[/B] Возраст: ' + val('oocAge') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.4[/B] Время игры на Gambit: ' + val('gambitTime') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.5[/B] Время игры в SAMP: ' + val('sampTime') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.6[/B] Перечислите ВСЕХ текущих и прошлых персонажей: ' + val('chars') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.7[/B] Перечислите ВСЕ прошлые официальные/неофициальные членства во фракциях с последним рангом и причиной, по которой вы ушли или были уволены:: ' + or(val('factions'), 'Н/Д') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.8[/B] Если вы ранее состояли в LSPD, укажите дату увольнения или отставки: ' + val('lspdLeft') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.9[/B] Если вы ранее состояли в LSPD, приложите ссылку на ваш Запрос на восстановление, по которому вам разрешили пройти набор: ' + val('lspdReinst') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.10[/B] Проходили ли вы ранее процесс набора во фракцию Департамента полиции Лос-Сантоса? Если да, то под каким персонажем и в каком месяце и году?: ' + val('prevProc') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.11.1[/B] Состоите ли вы в данный момент в официальной ИЛИ неофициальной фракции с другого аккаунта?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(DBL === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(DBL === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.11.2[/B] Если на 9.11.1 вы ответили «Да», укажите, в каких фракциях: ' + val('dblFactions') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.11.3[/B] Если на 9.11.1 вы ответили «Да», приложите скриншот одобрения двойной фракции от вашего руководства: ' + val('dblProof') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.12[/B] Имя на форуме Gambit: ' + val('forumName') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.13[/B] Ссылка на профиль на форуме Gambit: [URL=\'' + val('forumLink') + '\']ACCESS[/URL][/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.14[/B] Скриншот двухфакторной аутентификации: [URL=\'' + val('twofa') + '\']ACCESS[/URL][/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.15[/B] Скриншот панели всех персонажей в личном кабинете GAMBIT-RP.COM: [URL=\'' + val('charsPanel') + '\']ACCESS[/URL][/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.16[/B] Есть ли у вас рабочий микрофон?[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += L + SP + cb(MIC === 'y') + ' Да' + E + '\n\n';
+  o += L + SP + cb(MIC === 'n') + ' Нет' + E + '\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black][B]9.17[/B] Какова предыстория вашего персонажа? Включите детство, прошлые места работы, мотивацию и т.д. (максимум 600 слов): ' + val('backstory') + '[/COLOR][/FONT][/SIZE][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg][block=black]\n[INDENT][FONT=Arial Black][COLOR=white]10. (( РАЗРЕШЕНИЕ И ОТКАЗ ОТ ПРЕТЕНЗИЙ ))[/COLOR][/FONT][/INDENT]\n[/block][bg=white]\n\n';
+
+  /* ===== 10 ===== */
+  o += '[INDENT][FONT=Arial][COLOR=black]Подавая эту Анкету кандидата, я подтверждаю, что мне не было запрещено подавать заявление в LSPD и что я нахожусь в хорошем положении в LSPD. Я понимаю и принимаю тот факт, что если будет доказан какой-либо OOC-обман в моём поданном заявлении, я несу ответственность и понесу административное наказание за OOC-обман в официальном заявлении. Настоящим я заявляю, что ничто в данной анкете не является ложным или обманным и всё вышеизложенное в данной анкете на 100% точно и честно. Я беру на себя полную ответственность за любое нарушение политики набора.[/COLOR][/FONT][/INDENT]\n\n';
+  o += '[INDENT][/INDENT]\n\n';
+  o += '[INDENT][SIZE=3][FONT=Arial][COLOR=black]Я понимаю, что LSPD и его подчинённые (сотрудники по набору и трудоустройству) имеют полное право OOC отклонить моё заявление или запретить мне подавать заявления по любой причине, без объяснения причин или обоснования. Я также соглашаюсь, что любая попытка перейти в другой правоохранительный или государственный орган должна быть согласована с лидером фракции LSPD до того, как это произойдёт. Я понимаю, что данное заявление носит характер отношений «at will» и обязуюсь соблюдать все правила набора.[/COLOR][/FONT][/SIZE][/INDENT]\n';
+  o += '[INDENT][/INDENT]\n';
+  o += '[/bg]';
+
+  return o;
+}
+
+/* ---------- обработчики ---------- */
+$('btnGen').addEventListener('click', () => { $('out').value = build(); });
+
+$('btnCopy').addEventListener('click', async () => {
+  if (!$('out').value) $('out').value = build();
+  try {
+    await navigator.clipboard.writeText($('out').value);
+    const b = $('btnCopy');
+    b.textContent = 'СКОПИРОВАНО!';
+    setTimeout(() => b.textContent = 'СКОПИРОВАТЬ', 1400);
+  } catch (e) {
+    $('out').select();
+    document.execCommand('copy');
+  }
+});
+
+$('btnClear').addEventListener('click', () => {
+  if (!confirm('Очистить все поля формы?')) return;
+  document.querySelectorAll('input[type=text], textarea').forEach(e => e.value = '');
+  document.querySelectorAll('input[type=radio], input[type=checkbox]').forEach(e => e.checked = false);
+  $('out').value = '';
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) $('btnGen').click();
+});
+</script>
+</body>
+</html>
